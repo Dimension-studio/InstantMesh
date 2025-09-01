@@ -1,8 +1,9 @@
 from fastapi import FastAPI, File, UploadFile
-from fastapi.responses import HTMLResponse, FileResponse
+from fastapi.responses import Response, HTMLResponse, FileResponse
 
 import subprocess
-import logging 
+import logging
+#import StringIO
 
 import server_utils
 
@@ -63,6 +64,10 @@ async def get_mesh_status(mesh_id: int):
 
 @app.get("/mesh/get/{mesh_id}/")
 async def get_mesh(mesh_id: int):
-    mesh = server_utils.get_instantmesh_mesh(mesh_id, INSTANT_MESH_CONFIG)
-    print(mesh)
-    return FileResponse(mesh)
+    #mesh = server_utils.get_instantmesh_mesh_zip(mesh_id, INSTANT_MESH_CONFIG)
+    #print(mesh)
+
+    zip_path, zip_filename = server_utils.get_instantmesh_mesh_zip(mesh_id, INSTANT_MESH_CONFIG)
+
+    resp = FileResponse(path=zip_path+".zip", filename=zip_filename+".zip")
+    return resp

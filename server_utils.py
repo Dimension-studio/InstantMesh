@@ -1,5 +1,7 @@
 import os
 from enum import Enum
+from io import StringIO
+import shutil
 
 DATABASE_FOLDER = 'database'
 
@@ -48,6 +50,17 @@ def get_instantmesh_meshes_dir(meshid: int, config_name: str):
 def get_instantmesh_mesh(meshid: int, config_name: str):
     return os.path.join(get_instantmesh_meshes_dir(meshid, config_name), f'{meshid}.glb')
 
+def get_instantmesh_mesh_zip(meshid: int, config_name: str):
+    path_to_meshid_folder = get_instantmesh_dir(meshid, config_name)
+    path_to_meshid_meshes_folder = os.path.join(path_to_meshid_folder, 'meshes')
+
+    zip_filename = f'mesh-{meshid}-archive'
+    zip_path = f'database/{meshid}/{zip_filename}'
+
+    shutil.make_archive(zip_path, 'zip', path_to_meshid_meshes_folder)
+
+    return zip_path, zip_filename
+
 class MeshStatus(Enum):
     NOT_EXISTS = 1,
     PROCESSING = 2,
@@ -67,3 +80,5 @@ def get_mesh_status(meshid: int, config_name: str):
         return MeshStatus.PROCESSING
 
     return MeshStatus.EXISTS
+
+#get_instantmesh_mesh_zip(10, 'instant-mesh-large')
