@@ -60,7 +60,7 @@ nvdiffrast @ git+https://github.com/NVlabs/nvdiffrast/@729261dc64c4241ea36efda84
 omegaconf==2.3.0
 onnxruntime==1.20.0
 opencv-python-headless==4.10.0.84
-orjson==3.10.11
+orjson==3.11.6
 packaging==24.2
 pandas==2.2.3
 pillow==10.2.0
