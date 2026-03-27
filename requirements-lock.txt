@@ -68,7 +68,7 @@ platformdirs==4.3.6
 plyfile==1.1
 pooch==1.8.2
 propcache==0.2.0
-protobuf==5.28.3
+protobuf==5.29.6
 psutil==6.1.0
 pydantic==2.9.2
 pydantic_core==2.23.4
