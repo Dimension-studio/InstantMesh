@@ -1,4 +1,4 @@
-pytorch-lightning==2.1.2
+pytorch-lightning==2.4.0
 gradio>=3.41.2
 huggingface-hub>=0.23.0
 onnxruntime-gpu  # https://onnxruntime.ai/docs/install/#install-onnx-runtime-gpu-cuda-12x
