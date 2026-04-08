@@ -104,7 +104,7 @@ torchaudio==2.1.0+cu121
 torchmetrics==1.5.2
 torchvision==0.16.0+cu121
 tqdm==4.67.0
-transformers==4.34.1
+transformers==5.0.0rc3
 trimesh==4.5.2
 typing_extensions==4.12.2
 tzdata==2024.2
