@@ -108,7 +108,7 @@ transformers==4.34.1
 trimesh==4.5.2
 typing_extensions==4.12.2
 tzdata==2024.2
-urllib3==1.26.13
+urllib3==2.7.0
 uvicorn==0.32.0
 webdataset==0.2.100
 websockets==11.0.3
